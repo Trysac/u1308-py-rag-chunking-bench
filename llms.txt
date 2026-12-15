@@ -1,7 +1,7 @@
 # py-rag-chunking-bench
 
 > Reproducible benchmark of RAG chunking strategies with recall@k and indexing cost on a public QA dataset Python package `trysac-py-rag-chunking-bench`, import name `py_rag_chunking_bench`, MIT licensed,
-> Python >= 3.10, no runtime dependencies.
+> Python >= 3.11, no runtime dependencies.
 
 ## Docs
 

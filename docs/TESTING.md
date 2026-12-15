@@ -2,28 +2,35 @@
 
 ## Running
 
+The package can be smoke-tested from the command line:
+
 ```sh
-uv run pytest --cov=py_rag_chunking_bench   # tests with coverage report
-uv run python scripts/check.py      # every gate, as CI and the factory run it
+uv run python -m py_rag_chunking_bench --out-dir docs --seed 0
 ```
+
+The source bundle supplied for this documentation task contains
+`src/py_rag_chunking_bench/` only and no `tests/` tree, so no test file names
+can be verified from it. The factory test configuration is the authority for the
+runner setup.
 
 ## Policy
 
-- Branch coverage of `src/py_rag_chunking_bench` must stay at or above 80 %; the gate fails below it.
-- Tests exercise the public API (`import py_rag_chunking_bench`) and assert every observable effect:
-  return values, raised exceptions and their messages.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+The specification requires tests for: the four strategies on small texts;
+recall@1, recall@5 and indexing cost from `run_benchmark`; identical results for
+the same seed; and the optional real-provider path through recorded embeddings.
+Tests must not call a live model or a remote service. Service-backed tests, if
+any are added, must skip with a visible warning when the service is not
+reachable so the suite passes offline.
 
 ## Tiers
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance on small
-  fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Mark them `@pytest.mark.conformance`; `scripts/check.py` deselects them locally
-  (unless `FABRICA_CI=1`). The CI `conformance` job sets `FABRICA_CI=1` and runs the full suite. Tools are installed
-  by the optional `ci/conformance-setup.sh` (bash, CI only; verify every download against a pinned SHA-256), and
-  tagged tests skip cleanly when their tool is missing.
+No local/CI/conformance tier split is visible in the supplied code. The offline
+rule applies: the suite must run without network access, and any test that needs
+an external service must skip visibly when that service is unavailable.
 
 ## Layout
 
-`tests/test_<module>.py` mirrors each public module. Shared fixtures go in `tests/conftest.py`.
+No test layout is present in the supplied bundle. The package layout is
+`src/py_rag_chunking_bench/` with modules `benchmark.py`, `dataset.py`,
+`embeddings.py`, `errors.py`, `report.py`, `strategies.py` and the CLI entry
+point `__main__.py`.

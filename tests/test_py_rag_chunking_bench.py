@@ -1,23 +1,42 @@
-"""Behavior tests for the public API of py_rag_chunking_bench."""
+"""Package-level tests: exports, version and the public API surface."""
 
 from __future__ import annotations
 
-import pytest
-
-import py_rag_chunking_bench
+import py_rag_chunking_bench as pkg
 
 
-def test_normalize_trims_and_lowercases() -> None:
-    assert py_rag_chunking_bench.normalize("  Hello World ") == "hello world"
+def test_version_is_exported() -> None:
+    assert pkg.__version__ == "0.1.0"
 
 
-@pytest.mark.parametrize("value", ["", "   ", "\t\n"])
-def test_normalize_rejects_blank_input(value: str) -> None:
-    with pytest.raises(ValueError, match="must not be empty"):
-        py_rag_chunking_bench.normalize(value)
+def test_all_exports_resolve() -> None:
+    for name in pkg.__all__:
+        assert hasattr(pkg, name), name
 
 
-def test_version_is_semver() -> None:
-    parts = py_rag_chunking_bench.__version__.split(".")
-    assert len(parts) == 3
-    assert all(part.isdigit() for part in parts)
+def test_all_is_sorted_and_complete() -> None:
+    assert pkg.__all__ == sorted(pkg.__all__)
+    expected = {
+        "BenchmarkError",
+        "Chunk",
+        "DatasetError",
+        "EmbeddingError",
+        "FixedStrategy",
+        "HashingEmbedder",
+        "QAPair",
+        "RecordedEmbeddingProvider",
+        "RecursiveStrategy",
+        "ReportError",
+        "SemanticStrategy",
+        "StrategyError",
+        "StrategyMetrics",
+        "StructuralStrategy",
+        "__version__",
+        "cosine",
+        "default_dataset_path",
+        "load_dataset",
+        "metrics_to_markdown",
+        "render_chart",
+        "run_benchmark",
+    }
+    assert set(pkg.__all__) == expected
