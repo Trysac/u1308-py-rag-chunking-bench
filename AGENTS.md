@@ -31,7 +31,7 @@ documentation manifest (`docs-manifest.json`), gitleaks. It stops at the first f
 
 ## Conventions
 
-- Python >= 3.10, fully typed (`mypy --strict`), `py.typed` ships with the package.
+- Python >= 3.11, fully typed (`mypy --strict`), `py.typed` ships with the package.
 - No runtime dependencies unless an ADR in `docs/decisions/` justifies one.
 - Write the failing test first; test through the public API, not private helpers.
 - Every behavior change updates `README.md` usage, `CHANGELOG.md` (Unreleased) and, if it is a

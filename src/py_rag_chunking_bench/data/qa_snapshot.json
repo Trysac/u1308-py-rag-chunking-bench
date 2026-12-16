@@ -1,0 +1,154 @@
+{
+  "dataset": "mini-qa-chunking",
+  "version": "1.0.0",
+  "source": "Authored for the py-rag-chunking-bench project in the SQuAD v1.1 JSON format",
+  "licence": "CC0-1.0",
+  "data": [
+    {
+      "title": "Retrieval augmented generation",
+      "paragraphs": [
+        {
+          "context": "Retrieval augmented generation (RAG) combines a search index with a language model. The system retrieves the most relevant chunks for a question and passes them to the model as context. Chunking decides how documents are cut into those chunks. Poor chunking splits answers across boundaries and lowers recall.",
+          "qas": [
+            {
+              "question": "What does RAG combine?",
+              "answers": [{ "text": "a search index with a language model" }]
+            },
+            {
+              "question": "What does chunking decide?",
+              "answers": [{ "text": "how documents are cut into chunks" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fixed chunking",
+      "paragraphs": [
+        {
+          "context": "Fixed chunking cuts text into consecutive windows of a given size, optionally with overlap. It is fast and predictable but ignores sentence and topic boundaries. An overlap of ten to twenty percent reduces the chance that an answer is cut in half.",
+          "qas": [
+            {
+              "question": "What does fixed chunking ignore?",
+              "answers": [{ "text": "sentence and topic boundaries" }]
+            },
+            {
+              "question": "What reduces the chance that an answer is cut in half?",
+              "answers": [{ "text": "An overlap" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recursive chunking",
+      "paragraphs": [
+        {
+          "context": "Recursive chunking tries the largest separator first, such as a blank line, then falls back to line breaks and spaces. This keeps paragraphs together when they fit and only splits harder text further. It is the default strategy in many retrieval frameworks.",
+          "qas": [
+            {
+              "question": "Which separator does recursive chunking try first?",
+              "answers": [{ "text": "a blank line" }]
+            },
+            {
+              "question": "What does recursive chunking keep together when they fit?",
+              "answers": [{ "text": "paragraphs" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Semantic chunking",
+      "paragraphs": [
+        {
+          "context": "Semantic chunking embeds each sentence and starts a new chunk whenever two neighbouring sentences are dissimilar. It follows topic shifts without needing headings. The method needs an embedding model, so it costs more than fixed or recursive chunking.",
+          "qas": [
+            {
+              "question": "When does semantic chunking start a new chunk?",
+              "answers": [{ "text": "whenever two neighbouring sentences are dissimilar" }]
+            },
+            {
+              "question": "What does semantic chunking need?",
+              "answers": [{ "text": "an embedding model" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Structural chunking",
+      "paragraphs": [
+        {
+          "context": "# Chunking by headings\nStructural chunking splits documents at markdown headings and keeps every section under a size limit. Sections without headings fall back to paragraph grouping. The heading is stored with each chunk so the index can filter by section.\n\n## Limits\nLong sections are split further at paragraph boundaries.",
+          "qas": [
+            {
+              "question": "Where does structural chunking split documents?",
+              "answers": [{ "text": "at markdown headings" }]
+            },
+            {
+              "question": "What is stored with each chunk?",
+              "answers": [{ "text": "The heading" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recall at k",
+      "paragraphs": [
+        {
+          "context": "Recall at k measures the share of questions whose answer appears in one of the top k retrieved chunks. Recall at one is strict, while recall at five forgives ranking mistakes. A benchmark should report both plus the indexing cost.",
+          "qas": [
+            {
+              "question": "What does recall at k measure?",
+              "answers": [
+                { "text": "the share of questions whose answer appears in one of the top k retrieved chunks" }
+              ]
+            },
+            {
+              "question": "Which recall is strict?",
+              "answers": [{ "text": "Recall at one" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Deterministic embeddings",
+      "paragraphs": [
+        {
+          "context": "A hashing embedder maps every word to a fixed dimension using a keyed hash. The same seed always produces the same vectors, so benchmark results reproduce exactly on any machine. Real embedding providers improve quality but make results depend on a service.",
+          "qas": [
+            {
+              "question": "What does a hashing embedder map every word to?",
+              "answers": [{ "text": "a fixed dimension" }]
+            },
+            {
+              "question": "Why do benchmark results reproduce exactly?",
+              "answers": [{ "text": "The same seed always produces the same vectors" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Indexing cost",
+      "paragraphs": [
+        {
+          "context": "Indexing cost counts how many chunks and tokens a strategy produces for the same corpus. More chunks mean more embeddings to store and search. Overlap increases the token count without adding new information.",
+          "qas": [
+            {
+              "question": "What does indexing cost count?",
+              "answers": [{ "text": "how many chunks and tokens a strategy produces" }]
+            },
+            {
+              "question": "What increases the token count without adding new information?",
+              "answers": [{ "text": "Overlap" }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "provider": "recorded-from-example-provider",
+  "dim": 4,
+  "vectors": {
+    "What colour is the sky?": [1.0, 0.0, 0.0, 0.0],
+    "The sky is blue. Grass is green.": [1.0, 0.0, 0.0, 0.0],
+    "What is two plus two?": [0.0, 1.0, 0.0, 0.0],
+    "Two plus two equals four. Maths is exact.": [0.0, 1.0, 0.0, 0.0]
+  }
+}
