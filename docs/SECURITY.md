@@ -26,8 +26,7 @@ Defended by the code:
   `DatasetError`, `StrategyError` or `EmbeddingError`. Equal cosine scores are
   ranked by chunk text so recall is deterministic.
 - **Report input.** `metrics_to_markdown` and `render_chart` reject empty metrics
-  with `ReportError`. The chart uses matplotlib's non-interactive `Agg` backend;
-  no display or network access is required.
+  with `ReportError`. Strategy names are escaped in the SVG chart.
 - **Error messages.** Typed errors carry stable codes. Their messages do not
   include secrets and do not quote more than 200 characters of input.
 
@@ -46,7 +45,7 @@ Not defended:
 - **Arbitrary document formats.** Only SQuAD-like JSON datasets and plain text /
   markdown text inputs are handled. There is no HTML/PDF parsing and no URL
   fetching.
-- **Filesystem permissions.** The CLI writes `benchmark.md` and `benchmark.png`
+- **Filesystem permissions.** The CLI writes `benchmark.md` and `benchmark.svg`
   into the chosen output directory using the caller's filesystem permissions.
 
 ## Publishing

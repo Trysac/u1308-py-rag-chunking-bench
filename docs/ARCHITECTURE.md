@@ -3,9 +3,8 @@
 ## Overview
 
 `py-rag-chunking-bench` is a reproducible benchmark of RAG chunking
-strategies. It is a pure-Python library with a single runtime dependency
-(matplotlib, used only to render the PNG chart) and no network access
-anywhere.
+strategies. It is a pure-Python library without
+runtime dependencies and with no network access anywhere.
 
 ## Module map
 
@@ -16,7 +15,7 @@ anywhere.
 | `embeddings.py` | `HashingEmbedder` (deterministic, seeded SHA-256 word hashing, L2-normalised), `RecordedEmbeddingProvider` (replays recorded real-provider embeddings), `cosine`. |
 | `dataset.py` | `QAPair` and SQuAD-like JSON loading with size limits; bundled CC0 snapshot. |
 | `benchmark.py` | `run_benchmark`: chunks each context, ranks chunks by cosine similarity to the question, counts a hit when a gold answer appears in the top-k chunk texts; produces `StrategyMetrics` (recall@1, recall@5, chunks, tokens). |
-| `report.py` | `metrics_to_markdown` and `render_chart` (matplotlib `Agg` backend, imported lazily). |
+| `report.py` | `metrics_to_markdown` and `render_chart` (SVG, written by hand). |
 | `__main__.py` | CLI: `python -m py_rag_chunking_bench --out-dir docs --seed 0`. |
 
 ## Decisions
@@ -28,9 +27,9 @@ anywhere.
   embedding provider is exercised in tests through
   `RecordedEmbeddingProvider` and a committed fixture; no test ever calls a
   live model or remote service.
-- **Chart generated at runtime.** Binary PNG assets are not committed to the
-  repository; `python -m py_rag_chunking_bench` writes `docs/benchmark.png`
-  (linked from the README) and `docs/benchmark.md` on demand.
+- **The chart is an SVG written by hand.** Two series of bars did not justify matplotlib,
+  which brings Pillow and its advisories. The file is text and always the same, so
+  `docs/benchmark.svg` and `docs/benchmark.md` are committed and a test compares them.
 - **Size limits everywhere.** Text inputs, chunk sizes, embedding dimensions,
   dataset bytes/items/fields and recorded-embedding entries all have named
   limits enforced with the library's typed errors; recursive splitting has a

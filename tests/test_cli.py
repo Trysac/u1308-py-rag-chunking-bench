@@ -19,9 +19,10 @@ def test_cli_writes_markdown_and_chart(tmp_path: Path, capsys: pytest.CaptureFix
     assert "recursive" in markdown
     assert "semantic" in markdown
     assert "structural" in markdown
-    chart = tmp_path / "benchmark.png"
-    assert chart.is_file()
-    assert chart.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    # The files in docs/ are what the README shows: they must be what the code produces today.
+    docs = Path(__file__).parents[1] / "docs"
+    for name in ("benchmark.md", "benchmark.svg"):
+        assert (tmp_path / name).read_bytes() == (docs / name).read_bytes(), name
     assert "recall@1" in capsys.readouterr().out
 
 

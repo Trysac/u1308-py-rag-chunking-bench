@@ -13,14 +13,14 @@ per strategy. The same seed must give identical results across runs.
 - In scope: the public API exported by `py_rag_chunking_bench` and documented in
   [README.md](../README.md): dataset loading, the four strategies, the hashing
   embedder, recorded-embedding replay, cosine similarity, benchmark execution,
-  Markdown table rendering, PNG chart rendering and the command-line entry point.
+  Markdown table rendering, SVG chart rendering and the command-line entry point.
 - In scope: a small public QA snapshot committed with its `source` and `licence`
   fields, authored for this project in the SQuAD v1.1 JSON shape and dedicated
   to CC0-1.0.
 - In scope: offline tests for the four strategies on small texts, deterministic
   same-seed benchmark results, and the optional real-provider path through
   recorded embeddings.
-- In scope: Markdown table and PNG chart output for recall@1, recall@5 and
+- In scope: Markdown table and SVG chart output for recall@1, recall@5 and
   indexing cost (chunks, tokens).
 
 ## Out of scope
@@ -77,3 +77,4 @@ Total: $1.3688. Prices: huawei line, as measured by its adapter. Providers serve
 | 0 | lint failed, lint ok, format ok, types ok, security ok, semgrep ok, conformance ok, tests ok, docs ok, secrets ok, audit ok, osv ok |
 | 1 | lint ok, format ok, types ok, security ok, semgrep ok, conformance ok, tests ok, docs ok, secrets ok, audit ok, osv failed |
 | 2 | lint ok, format ok, types ok, security ok, semgrep ok, conformance ok, tests ok, docs ok, secrets ok, audit ok, osv failed |
+| 3 | run by hand on 2026-12-26, on Linux: every gate ok |

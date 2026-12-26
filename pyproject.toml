@@ -16,9 +16,7 @@ classifiers = [
     "Operating System :: OS Independent",
     "Typing :: Typed",
 ]
-dependencies = [
-    "matplotlib>=3.8,<4",
-]
+dependencies = []
 
 [project.scripts]
 py-rag-chunking-bench = "py_rag_chunking_bench.__main__:main"

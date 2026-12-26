@@ -4,7 +4,7 @@ Usage::
 
     python -m py_rag_chunking_bench --out-dir docs --seed 0
 
-Writes ``benchmark.md`` (Markdown table) and ``benchmark.png`` (chart) into
+Writes ``benchmark.md`` (Markdown table) and ``benchmark.svg`` (chart) into
 the output directory and prints the table to stdout.
 """
 
@@ -52,8 +52,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     ]
     metrics = run_benchmark(dataset, strategies, embedder, seed=args.seed)
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    (args.out_dir / "benchmark.md").write_text(metrics_to_markdown(metrics), encoding="utf-8")
-    render_chart(metrics, args.out_dir / "benchmark.png")
+    (args.out_dir / "benchmark.md").write_text(
+        metrics_to_markdown(metrics), encoding="utf-8", newline="\n"
+    )
+    render_chart(metrics, args.out_dir / "benchmark.svg")
     print(metrics_to_markdown(metrics), end="")
     return 0
 

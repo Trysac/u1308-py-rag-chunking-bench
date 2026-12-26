@@ -8,7 +8,7 @@ The benchmark must reproduce exactly across runs and machines, but real embeddin
 
 ## Decision
 
-The default embedding backend is a seeded hashing embedder (SHA-256 keyed by seed, fixed dimension, L2-normalised). All four strategies are pure functions of (text, parameters, seed), so the same seed yields byte-identical metrics. An optional provider interface exists for real embeddings; tests replay recorded embeddings from a committed fixture instead of calling a service. The PNG chart is rendered at runtime with matplotlib because binary assets are not committed.
+The default embedding backend is a seeded hashing embedder (SHA-256 keyed by seed, fixed dimension, L2-normalised). All four strategies are pure functions of (text, parameters, seed), so the same seed yields byte-identical metrics. An optional provider interface exists for real embeddings; tests replay recorded embeddings from a committed fixture instead of calling a service. The chart is an SVG file written without a plotting library (changed on 2026-12-26: it was a PNG made with matplotlib).
 
 ## Consequences
 
