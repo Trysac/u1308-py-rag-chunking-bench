@@ -1,6 +1,5 @@
 # py-rag-chunking-bench
 
-[![PyPI](https://img.shields.io/badge/pypi-trysac--py--rag--chunking--bench-blue)](https://pypi.org/project/trysac-py-rag-chunking-bench/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
